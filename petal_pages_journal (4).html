@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne Pages — Dark Aesthetic Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Sacramento&family=Allura&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Indie+Flower&family=Patrick+Hand&family=Kalam:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#e9e2e8;--muted:#a59aa8;--rose:#d6a6c2;--paper:#17151b;--line:#39323e;--sage:#9caa9a}
+*{box-sizing:border-box}body{margin:0;background:#f5eee8;color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{height:70px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#fffaf5;border-bottom:1px solid #eee3da;position:sticky;top:0;z-index:10}
+.brand{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:.3px}.brand span{color:#c98e8c}
+.top-actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:999px;padding:11px 17px;background:#ead4d0;color:#634d49;font-weight:600}.btn.primary{background:#b97f7c;color:white}.btn.ghost{background:transparent;border:1px solid var(--line)}
+.layout{max-width:1440px;margin:auto;padding:28px 4vw 55px;display:grid;grid-template-columns:270px minmax(340px,1fr) 270px;gap:24px}
+.panel{background:#fffaf6;border:1px solid #eee4dc;border-radius:22px;padding:20px;box-shadow:0 8px 30px #7b5e4b0a;height:max-content}
+.panel h3{font-family:'Playfair Display',serif;font-size:19px;margin:0 0 15px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.field{width:100%;border:1px solid var(--line);background:#fffdfb;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none;margin:6px 0 13px}
+.field:focus{border-color:#d4a4a0;box-shadow:0 0 0 3px #d4a4a022}
+label{font-size:12px;font-weight:700;color:#8c7770;letter-spacing:.4px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 18px}
+.tool{background:#fff;border:1px solid #eee2da;border-radius:13px;padding:10px 4px;text-align:center;color:#75615a;font-size:12px}.tool b{display:block;font-size:23px;margin-bottom:3px}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.sticker{border:1px solid #f0e2dc;background:linear-gradient(145deg,#fff,#fff5f2);border-radius:15px;padding:9px 0;font-size:25px;box-shadow:0 3px 8px #795b4b0b;transition:.18s}.sticker:hover,.tool:hover{background:#f9eeeb;transform:translateY(-3px) rotate(-4deg);box-shadow:0 6px 12px #795b4b16}.sticker:active{transform:scale(.92)}
+.sticker-category{font:600 10px 'DM Sans',sans-serif;letter-spacing:1.6px;color:#b18c82;text-transform:uppercase;margin:15px 0 7px}.stamp{background:#fffdfb;border:2px solid white;border-radius:13px;padding:3px 5px;box-shadow:0 3px 9px #795b4b20;line-height:1.1;touch-action:none}.stamp:nth-child(odd){transform:rotate(-7deg)}.stamp:nth-child(even){transform:rotate(6deg)}
+.upload{display:block;border:1px dashed #d8bcb3;border-radius:14px;padding:15px;text-align:center;background:#fff7f3;color:#977b73;font-size:12px;margin:8px 0 14px}
+.upload input{display:none}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery img{width:100%;height:85px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.gallery img:hover{border-color:#d99e9b}
+.editor-wrap{min-width:0}
+.editor-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}.editor-head h2{font:500 23px 'Playfair Display',serif;margin:0}.date{color:var(--muted);font-size:12px}
+.paper{background:var(--paper);min-height:760px;border-radius:5px 22px 22px 5px;box-shadow:0 12px 45px #6d4f3d17;position:relative;padding:52px clamp(24px,5vw,68px);overflow:hidden;border-left:5px solid #e8d8ce}
+.paper:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#e7d9d0 0.65px,transparent .65px);background-size:17px 17px;opacity:.23;pointer-events:none}
+.paper-inner{position:relative;z-index:1}
+.paper-kicker{text-align:center;color:#c18d89;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+#entryTitle{font:600 38px 'Playfair Display',serif;text-align:center;color:#62524a;border:0;background:transparent;width:100%;outline:none;margin:0 0 10px}
+#entryBody{font:24px 'Caveat',cursive;line-height:1.55;min-height:390px;width:100%;resize:vertical;border:0;outline:none;background:transparent;color:#62534d}
+#entryBody::placeholder{color:#c4b4ac}
+.photo-strip{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.photo-item{position:relative;width:calc(50% - 6px);max-width:220px;transform:rotate(-1deg);padding:7px 7px 23px;background:white;box-shadow:0 3px 12px #65504420}
+.photo-item:nth-child(even){transform:rotate(2deg)}.photo-item img{width:100%;height:145px;object-fit:cover;display:block}
+.photo-item button{position:absolute;right:3px;top:3px;border:0;background:#fff;border-radius:50%;width:23px;height:23px;color:#8b6660}
+.stamp-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.stamp{position:absolute;font-size:42px;filter:drop-shadow(0 2px 2px #6c4a3a20);pointer-events:auto;cursor:move;user-select:none}
+.signature{font:30px 'Sacramento',cursive;text-align:right;color:#bd8b87;margin-top:20px}
+.paper-footer{border-top:1px solid #eee2d9;margin-top:20px;padding-top:12px;text-align:center;color:#b9a69c;font-size:10px;letter-spacing:2px}
+.saved-list{display:flex;flex-direction:column;gap:8px}
+.saved-entry{display:flex;align-items:center;gap:8px;text-align:left;background:white;border:1px solid #eee4dc;border-radius:12px;padding:10px;color:#6e5b54}
+.saved-entry span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.saved-entry button{border:0;background:transparent;color:#bd8b87}
+.palette{display:flex;gap:8px;margin:10px 0 18px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd;cursor:pointer}
+.font-note{font-size:11px;color:#a18c83;margin-top:-7px;margin-bottom:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#594a44;color:white;padding:11px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1}
+
+/* NOCTURNE · black scrapbook theme */
+body{background:#0d0c10;color:#e9e2e8}
+.topbar{background:#121116;border-bottom:1px solid #302a35}
+.brand span{color:#c49ab4}
+.btn{background:#302632;color:#f0dce9}.btn.primary{background:#a77b98;color:#fff}.btn.ghost{border-color:#4a3b4b;color:#e6d9e5}
+.panel{background:#17151b;border-color:#332c37;box-shadow:0 12px 35px #0005}
+.panel h3,.editor-head h2{color:#eee5ed}
+.small,.font-note{color:#a99eaa}
+.field{background:#211e26;border-color:#403644;color:#eee5ed;color-scheme:dark}
+.field:focus{border-color:#b78da9;box-shadow:0 0 0 3px #b78da922}
+label{color:#c1a9bb}.sticker-category{color:#c49ab4}
+.sticker{background:linear-gradient(145deg,#29232e,#1c1921);border-color:#4a3b4c;box-shadow:0 4px 12px #0005;color:#f0e6ef}
+.sticker:hover,.tool:hover{background:#3a2c3b}
+.stamp{background:#2b2330;border-color:#77607a;box-shadow:0 4px 14px #0009}
+.upload{background:#211b26;border-color:#73546c;color:#d1b1c8}
+.gallery img:hover{border-color:#c49ab4}
+.date{color:#b6a8b8}
+.paper{background:#17151b;border-left-color:#80627b;box-shadow:0 15px 50px #0008}
+.paper:before{background-image:radial-gradient(#8e7890 0.6px,transparent .6px);opacity:.15}
+.paper-kicker{color:#c49ab4}
+#entryTitle{color:#eee5ed}#entryBody{color:#e0d5e1}#entryBody::placeholder{color:#887b8b}
+.photo-item{background:#eee8e9;box-shadow:0 5px 16px #0008}
+.signature{color:#c49ab4}.paper-footer{border-color:#39313e;color:#9f8ca3}
+.saved-entry{background:#211e26;border-color:#403644;color:#e6dbe7}.saved-entry button{color:#d1a9c5}
+.swatch{border-color:#17151b;box-shadow:0 0 0 1px #6b5b70}
+.toast{background:#e5d5e3;color:#211923}
+
+
+/* LIGHT MODE — warm paper, rose accents */
+body[data-theme="light"]{background:#f5eee8;color:#51463f}
+body[data-theme="light"] .topbar{background:#fffaf5;border-bottom-color:#eee3da}
+body[data-theme="light"] .brand span{color:#c98e8c}
+body[data-theme="light"] .btn{background:#ead4d0;color:#634d49}
+body[data-theme="light"] .btn.primary{background:#b97f7c;color:#fff}
+body[data-theme="light"] .btn.ghost{border-color:#eadfd7;color:#634d49}
+body[data-theme="light"] .panel{background:#fffaf6;border-color:#eee4dc;box-shadow:0 8px 30px #7b5e4b0a}
+body[data-theme="light"] .panel h3,body[data-theme="light"] .editor-head h2{color:#51463f}
+body[data-theme="light"] .small,body[data-theme="light"] .font-note{color:#9b8980}
+body[data-theme="light"] .field{background:#fffdfb;border-color:#eadfd7;color:#51463f;color-scheme:light}
+body[data-theme="light"] label{color:#8c7770}
+body[data-theme="light"] .sticker-category{color:#b18c82}
+body[data-theme="light"] .sticker{background:linear-gradient(145deg,#fff,#fff5f2);border-color:#f0e2dc;box-shadow:0 3px 8px #795b4b0b;color:#75615a}
+body[data-theme="light"] .sticker:hover,body[data-theme="light"] .tool:hover{background:#f9eeeb}
+body[data-theme="light"] .stamp{background:#fffdfb;border-color:white;box-shadow:0 3px 9px #795b4b20}
+body[data-theme="light"] .upload{background:#fff7f3;border-color:#d8bcb3;color:#977b73}
+body[data-theme="light"] .gallery img:hover{border-color:#d99e9b}
+body[data-theme="light"] .date{color:#9b8980}
+body[data-theme="light"] .paper{background:#fffdf8;border-left-color:#e8d8ce;box-shadow:0 12px 45px #6d4f3d17}
+body[data-theme="light"] .paper:before{background-image:radial-gradient(#e7d9d0 0.65px,transparent .65px);opacity:.23}
+body[data-theme="light"] .paper-kicker{color:#c18d89}
+body[data-theme="light"] #entryTitle{color:#62524a}
+body[data-theme="light"] #entryBody{color:#62534d}
+body[data-theme="light"] #entryBody::placeholder{color:#c4b4ac}
+body[data-theme="light"] .photo-item{background:white;box-shadow:0 3px 12px #65504420}
+body[data-theme="light"] .signature{color:#bd8b87}
+body[data-theme="light"] .paper-footer{border-color:#eee2d9;color:#b9a69c}
+body[data-theme="light"] .saved-entry{background:white;border-color:#eee4dc;color:#6e5b54}
+body[data-theme="light"] .saved-entry button{color:#bd8b87}
+body[data-theme="light"] .swatch{border-color:white;box-shadow:0 0 0 1px #ddd}
+body[data-theme="light"] .toast{background:#594a44;color:white}
+
+@media(max-width:1050px){.layout{grid-template-columns:230px minmax(320px,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px}.right-panel .panel-section{min-width:0}}
+@media(max-width:700px){.topbar{padding:0 4vw}.brand{font-size:20px}.top-actions .btn{padding:9px 11px;font-size:12px}.layout{display:flex;flex-direction:column;padding:17px 4vw}.panel{width:100%}.paper{min-height:680px;padding:38px 22px}#entryTitle{font-size:30px}#entryBody{font-size:22px}.right-panel{display:block}.photo-item{width:calc(50% - 6px)}}
+@media print{body{background:white}.topbar,.left-panel,.right-panel,.editor-head{display:none!important}.layout{display:block;padding:0}.paper{box-shadow:none;border:0;border-radius:0;min-height:100vh}.paper:before{display:none}}
+
+/* EXTRA TYPE + SOUND + NOW PLAYING */
+.extra-control{margin-top:15px;padding-top:14px;border-top:1px solid #403644}
+.sound-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.toggle-pill{border:1px solid #66516a;background:#302632;color:#f0dce9;border-radius:99px;padding:8px 12px;font-size:12px}
+.music-card{background:#211b26;border:1px solid #49394c;border-radius:16px;padding:14px;margin-top:10px}
+.music-top{display:flex;align-items:center;gap:10px}
+.music-disc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#80627b,#28202e);font-size:20px;flex:none}
+.music-meta{min-width:0;flex:1}
+.music-title{font:600 13px 'DM Sans',sans-serif;color:#f1e8f0;overflow-wrap:anywhere}
+.music-sub{font-size:10px;color:#ad9bad;margin-top:3px}
+.music-card audio{width:100%;height:34px;margin-top:12px}
+.music-card .upload{margin-bottom:0;padding:10px}
+#musicFile{display:none}
+#songName{margin-top:10px}
+body[data-theme="light"] .extra-control{border-color:#eadfd7}
+body[data-theme="light"] .toggle-pill{background:#f4e8e7;border-color:#dfc8c5;color:#634d49}
+body[data-theme="light"] .music-card{background:#fff3f0;border-color:#ead8d3}
+body[data-theme="light"] .music-title{color:#59443d}
+body[data-theme="light"] .music-sub{color:#9b8980}
+body[data-theme="light"] .music-disc{background:linear-gradient(135deg,#d99e9b,#f2d9d7)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">nocturne <span>pages</span> ✦</div>
+  <div class="top-actions">
+    <button class="btn ghost" id="themeToggle" type="button" aria-label="Switch to light mode">☀️ Light mode</button>
+    <button class="btn ghost" id="newBtn">＋ New page</button>
+    <button class="btn primary" id="saveBtn">Save journal</button>
+  </div>
+</header>
+<main class="layout">
+  <aside class="panel left-panel">
+    <h3>Midnight details ✦</h3>
+    <label for="dateInput">DATE</label>
+    <input class="field" type="date" id="dateInput">
+    <label for="fontSelect">YOUR HANDWRITING</label>
+    <select class="field" id="fontSelect">
+      <option value="Caveat">Caveat — handwritten</option>
+      <option value="Sacramento">Sacramento — elegant script</option>
+      <option value="Allura">Allura — flowing calligraphy</option>
+      <option value="Dancing Script">Dancing Script — soft cursive</option>
+      <option value="Great Vibes">Great Vibes — formal calligraphy</option>
+      <option value="Indie Flower">Indie Flower — playful notes</option>
+      <option value="Patrick Hand">Patrick Hand — neat handwriting</option>
+      <option value="Kalam">Kalam — diary handwriting</option>
+      <option value="Cormorant Garamond">Cormorant — literary</option>
+      <option value="Cinzel">Cinzel — gothic elegance</option>
+      <option value="Lora">Lora — bookish serif</option>
+      <option value="Special Elite">Special Elite — typewriter</option>
+      <option value="Playfair Display">Playfair — classic</option>
+      <option value="DM Sans">DM Sans — clean</option>
+    </select>
+    <div class="font-note">Change the writing style of your entry.</div>
+    <div class="extra-control">
+      <label>WRITING SOUNDS</label>
+      <div class="sound-row">
+        <span class="small">Soft little keyboard taps</span>
+        <button class="toggle-pill" id="soundToggle" type="button" aria-pressed="false">♪ Sound off</button>
+      </div>
+    </div>
+    <label>PAGE MOOD · DARK PALETTE</label>
+    <div class="palette">
+      <button class="swatch" data-color="#17151b" style="background:#17151b" title="Midnight"></button>
+      <button class="swatch" data-color="#211923" style="background:#211923" title="Plum noir"></button>
+      <button class="swatch" data-color="#18201f" style="background:#18201f" title="Forest shadow"></button>
+      <button class="swatch" data-color="#20202b" style="background:#20202b" title="Blue hour"></button>
+      <button class="swatch" data-color="#292323" style="background:#292323" title="Charcoal"></button>
+    </div>
+    <label>DECORATE WITH STAMPS</label>
+    <div class="sticker-category">florals & garden</div>
+    <div class="sticker-grid" id="stickerGrid">
+      <button class="sticker">🌷</button><button class="sticker">🪻</button><button class="sticker">🌸</button><button class="sticker">🌼</button>
+      <button class="sticker">🌻</button><button class="sticker">🪷</button><button class="sticker">🍃</button><button class="sticker">🌿</button>
+      <button class="sticker">🦋</button><button class="sticker">🐝</button><button class="sticker">🐞</button><button class="sticker">🍄</button>
+    </div>
+    <div class="sticker-category">coquette & sweet things</div>
+    <div class="sticker-grid">
+      <button class="sticker">🎀</button><button class="sticker">💌</button><button class="sticker">💗</button><button class="sticker">🩰</button>
+      <button class="sticker">🧸</button><button class="sticker">🍓</button><button class="sticker">🍒</button><button class="sticker">🧁</button>
+      <button class="sticker">🍰</button><button class="sticker">🫖</button><button class="sticker">🕯️</button><button class="sticker">♡</button>
+    </div>
+    <div class="sticker-category">moonlight & daydreams</div>
+    <div class="sticker-grid">
+      <button class="sticker">🌙</button><button class="sticker">⭐</button><button class="sticker">☁️</button><button class="sticker">🌈</button>
+      <button class="sticker">☀️</button><button class="sticker">🪐</button><button class="sticker">✨</button><button class="sticker">🕊️</button>
+      <button class="sticker">🪽</button><button class="sticker">🪞</button><button class="sticker">📖</button><button class="sticker">🪶</button>
+    </div>
+    <div class="sticker-category">vintage letters & little keepsakes</div>
+    <div class="sticker-grid">
+      <button class="sticker">📜</button><button class="sticker">✉️</button><button class="sticker">📮</button><button class="sticker">🗝️</button>
+      <button class="sticker">🧷</button><button class="sticker">🪡</button><button class="sticker">🧵</button><button class="sticker">🏷️</button>
+      <button class="sticker">📎</button><button class="sticker">🗞️</button><button class="sticker">🎞️</button><button class="sticker">📷</button>
+      <button class="sticker">🕰️</button><button class="sticker">🔖</button><button class="sticker">🪻</button><button class="sticker">❀</button>
+    </div>
+    <div class="sticker-category">picnic day & tiny treats</div>
+    <div class="sticker-grid">
+      <button class="sticker">🍋</button><button class="sticker">🍑</button><button class="sticker">🍊</button><button class="sticker">🍇</button>
+      <button class="sticker">🍉</button><button class="sticker">🍵</button><button class="sticker">🥐</button><button class="sticker">🍪</button>
+      <button class="sticker">🍯</button><button class="sticker">🧺</button><button class="sticker">🧃</button><button class="sticker">🧇</button>
+      <button class="sticker">🥨</button><button class="sticker">🧀</button><button class="sticker">🍡</button><button class="sticker">🍬</button>
+    </div>
+    <div class="sticker-category">little lucky charms</div>
+    <div class="sticker-grid">
+      <button class="sticker">☘️</button><button class="sticker">🪬</button><button class="sticker">🧿</button><button class="sticker">♧</button>
+      <button class="sticker">♡</button><button class="sticker">୨୧</button><button class="sticker">✧</button><button class="sticker">༄</button>
+      <button class="sticker">❁</button><button class="sticker">✿</button><button class="sticker">❦</button><button class="sticker">ꕤ</button>
+      <button class="sticker">☾</button><button class="sticker">☆</button><button class="sticker">⋆</button><button class="sticker">ღ</button>
+    </div>
+    <div class="sticker-category">ocean & slow summer</div>
+    <div class="sticker-grid">
+      <button class="sticker">🐚</button><button class="sticker">🪸</button><button class="sticker">🐠</button><button class="sticker">🪼</button>
+      <button class="sticker">🌊</button><button class="sticker">🏖️</button><button class="sticker">⛵</button><button class="sticker">🦪</button>
+      <button class="sticker">🐬</button><button class="sticker">🦀</button><button class="sticker">🩵</button><button class="sticker">☀️</button>
+    </div>
+    <div class="sticker-category">gothic romance</div>
+    <div class="sticker-grid">
+      <button class="sticker">🖤</button><button class="sticker">🥀</button><button class="sticker">🕸️</button><button class="sticker">🦇</button>
+      <button class="sticker">🐈‍⬛</button><button class="sticker">🕯️</button><button class="sticker">⚰️</button><button class="sticker">🗝️</button>
+      <button class="sticker">🪦</button><button class="sticker">🦉</button><button class="sticker">🌑</button><button class="sticker">🌘</button>
+    </div>
+    <div class="sticker-category">dark celestial</div>
+    <div class="sticker-grid">
+      <button class="sticker">☾</button><button class="sticker">✦</button><button class="sticker">✧</button><button class="sticker">⋆</button>
+      <button class="sticker">⛧</button><button class="sticker">☽</button><button class="sticker">♱</button><button class="sticker">♢</button>
+      <button class="sticker">✴</button><button class="sticker">☄</button><button class="sticker">♟</button><button class="sticker">∞</button>
+    </div>
+    <div class="sticker-category">vintage noir & film</div>
+    <div class="sticker-grid">
+      <button class="sticker">🎞️</button><button class="sticker">📷</button><button class="sticker">🖋️</button><button class="sticker">📓</button>
+      <button class="sticker">🗞️</button><button class="sticker">🪶</button><button class="sticker">🕰️</button><button class="sticker">🗝️</button>
+      <button class="sticker">🥃</button><button class="sticker">🪞</button><button class="sticker">🧥</button><button class="sticker">🌹</button>
+    </div>
+    <p class="small">Tap a stamp to add it to your page. Drag it wherever you like!</p>
+  </aside>
+
+  <section class="editor-wrap">
+    <div class="editor-head">
+      <h2>Your journal</h2>
+      <span class="date" id="todayLabel"></span>
+    </div>
+    <article class="paper" id="paper">
+      <div class="stamp-layer" id="stampLayer"></div>
+      <div class="paper-inner">
+        <div class="paper-kicker">somewhere between dusk & dreams</div>
+        <input id="entryTitle" placeholder="A title for today..." maxlength="70">
+        <div class="photo-strip" id="photoStrip"></div>
+        <textarea id="entryBody" placeholder="Dear diary,&#10;&#10;Today felt like..."></textarea>
+        <div class="signature">in the quiet, always ✦</div>
+        <div class="paper-footer">✦ &nbsp; NOTES FROM THE NIGHT &nbsp; ✦</div>
+      </div>
+    </article>
+  </section>
+
+  <aside class="right-panel">
+    <section class="panel panel-section">
+      <h3>Midnight memories ☾</h3>
+      <label class="upload">＋ Add photos from your device
+        <input type="file" id="photoInput" accept="image/*" multiple>
+      </label>
+      <p class="small">Choose pictures from your gallery. Tap a thumbnail to add it to this page.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="panel panel-section">
+      <h3>Now playing ♫</h3>
+      <p class="small">Add a song file from your device and it will show here while you write.</p>
+      <label class="upload" for="musicFile">♫ Choose a song from your device</label>
+      <input type="file" id="musicFile" accept="audio/*">
+      <div class="music-card">
+        <div class="music-top">
+          <div class="music-disc">♫</div>
+          <div class="music-meta">
+            <div class="music-title" id="musicTitle">No song selected</div>
+            <div class="music-sub" id="musicStatus">Your journal soundtrack</div>
+          </div>
+        </div>
+        <audio id="musicPlayer" controls hidden></audio>
+      </div>
+      <p class="small">Note: browsers cannot automatically detect music playing in Spotify, YouTube, or other apps. Choose a local audio file here to display and play it in your journal.</p>
+    </section>
+    <section class="panel panel-section">
+      <h3>Saved shadows ♡</h3>
+      <div class="saved-list" id="savedList"><p class="small">Your saved journal pages will appear here.</p></div>
+      <p class="small" style="margin-top:14px">Your pages are saved in this browser on this device.</p>
+      <button class="btn ghost" style="width:100%;margin-top:8px" id="printBtn">Print / save as PDF</button>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast">Saved ✿</div>
+<script>
+const $=id=>document.getElementById(id);
+let galleryImages=[];
+let pagePhotos=[];
+let stamps=[];
+let pageColor='#17151b';
+let currentTheme=localStorage.getItem('petalTheme')||'dark';
+let activeId=null;
+const today=new Date().toISOString().slice(0,10);
+$('dateInput').value=today;
+function applyTheme(theme){
+ currentTheme=theme;document.body.dataset.theme=theme;
+ const light=theme==='light';
+ $('themeToggle').textContent=light?'🌙 Dark mode':'☀️ Light mode';
+ $('themeToggle').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+ localStorage.setItem('petalTheme',theme);
+ if(pageColor==='#17151b'||pageColor==='#fffdf8'){pageColor=light?'#fffdf8':'#17151b';$('paper').style.background=pageColor;}
+}
+$('themeToggle').addEventListener('click',()=>{
+ const next=currentTheme==='dark'?'light':'dark';
+ if(pageColor==='#17151b'||pageColor==='#fffdf8'){pageColor=next==='light'?'#fffdf8':'#17151b';$('paper').style.background=pageColor;}
+ applyTheme(next);toast(next==='light'?'Soft light mode ☀️':'Midnight mode restored 🌙');
+});
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function renderGallery(){
+ $('gallery').innerHTML='';
+ galleryImages.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.title='Add to page';img.onclick=()=>addPhoto(src);$('gallery').appendChild(img)});
+}
+function addPhoto(src){
+ if(pagePhotos.includes(src))return;
+ pagePhotos.push(src);renderPhotos();toast('Photo added to your page ✿');
+}
+function renderPhotos(){
+ $('photoStrip').innerHTML='';
+ pagePhotos.forEach((src,i)=>{const wrap=document.createElement('div');wrap.className='photo-item';const img=document.createElement('img');img.src=src;const del=document.createElement('button');del.textContent='×';del.title='Remove photo';del.onclick=()=>{pagePhotos.splice(i,1);renderPhotos()};wrap.append(img,del);$('photoStrip').appendChild(wrap)});
+}
+$('photoInput').addEventListener('change',e=>{
+ [...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{galleryImages.unshift(reader.result);renderGallery();addPhoto(reader.result)};reader.readAsDataURL(file)});
+ e.target.value='';
+});
+document.querySelector('.left-panel').addEventListener('click',e=>{
+ const btn=e.target.closest('.sticker');if(!btn)return;
+ const el=document.createElement('span');el.className='stamp';el.textContent=btn.textContent;
+ const n=stamps.length;el.style.left=(12+(n*13)%70)+'%';el.style.top=(15+(n*17)%65)+'%';
+ makeDraggable(el);$('stampLayer').appendChild(el);stamps.push({emoji:el.textContent,left:el.style.left,top:el.style.top});toast('Stamp added — drag it around!');
+});
+function makeDraggable(el){
+ let dragging=false,offsetX=0,offsetY=0;
+ el.addEventListener('pointerdown',e=>{dragging=true;const r=el.getBoundingClientRect();offsetX=e.clientX-r.left;offsetY=e.clientY-r.top;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!dragging)return;const parent=$('stampLayer').getBoundingClientRect();let x=e.clientX-parent.left-offsetX,y=e.clientY-parent.top-offsetY;el.style.left=Math.max(0,Math.min(parent.width-45,x))+'px';el.style.top=Math.max(0,Math.min(parent.height-45,y))+'px';});
+ el.addEventListener('pointerup',()=>{dragging=false;syncStamps()});
+ el.addEventListener('dblclick',()=>{el.remove();syncStamps()});
+}
+function syncStamps(){stamps=[...$('stampLayer').querySelectorAll('.stamp')].map(el=>({emoji:el.textContent,left:el.style.left,top:el.style.top}))}
+$('fontSelect').addEventListener('change',e=>{$('entryBody').style.fontFamily=`'${e.target.value}'`;});
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{pageColor=b.dataset.color;$('paper').style.background=pageColor});
+function clearPage(){
+ activeId=null;$('entryTitle').value='';$('entryBody').value='';$('dateInput').value=today;pagePhotos=[];stamps=[];$('stampLayer').innerHTML='';renderPhotos();pageColor=currentTheme==='light'?'#fffdf8':'#17151b';$('paper').style.background=pageColor;$('fontSelect').value='Caveat';$('entryBody').style.fontFamily='"Caveat",cursive';
+}
+$('newBtn').onclick=()=>{clearPage();toast('A fresh page, just for you ✿')};
+function getEntries(){try{return JSON.parse(localStorage.getItem('petalPages')||'[]')}catch{return []}}
+function save(){
+ syncStamps();
+ const entries=getEntries();
+ const entry={id:activeId||String(Date.now()),date:$('dateInput').value,title:$('entryTitle').value,body:$('entryBody').value,photos:pagePhotos,stamps,font:$('fontSelect').value,color:pageColor};
+ const idx=entries.findIndex(x=>x.id===entry.id);if(idx>=0)entries[idx]=entry;else entries.unshift(entry);
+ try{localStorage.setItem('petalPages',JSON.stringify(entries));activeId=entry.id;renderSaved();toast('Your memories are saved ♡')}
+ catch(err){toast('Storage is full — try using fewer or smaller photos.')}
+}
+function renderSaved(){
+ const entries=getEntries();$('savedList').innerHTML='';
+ if(!entries.length){$('savedList').innerHTML='<p class="small">Your saved journal pages will appear here.</p>';return}
+ entries.forEach(entry=>{
+  const row=document.createElement('div');row.className='saved-entry';
+  const icon=document.createElement('b');icon.textContent='✿';
+  const name=document.createElement('span');name.textContent=entry.title||entry.date||'Untitled page';
+  const open=document.createElement('button');open.textContent='Open';open.onclick=()=>loadEntry(entry.id);
+  const del=document.createElement('button');del.textContent='×';del.title='Delete page';del.onclick=()=>{if(confirm('Delete this journal page?')){localStorage.setItem('petalPages',JSON.stringify(getEntries().filter(x=>x.id!==entry.id)));renderSaved();if(activeId===entry.id)clearPage()}};
+  row.append(icon,name,open,del);$('savedList').appendChild(row);
+ });
+}
+function loadEntry(id){
+ const e=getEntries().find(x=>x.id===id);if(!e)return;activeId=e.id;$('dateInput').value=e.date||today;$('entryTitle').value=e.title||'';$('entryBody').value=e.body||'';
+ pagePhotos=e.photos||[];stamps=e.stamps||[];pageColor=e.color||'#17151b';$('paper').style.background=pageColor;$('fontSelect').value=e.font||'Caveat';$('entryBody').style.fontFamily=`'${$('fontSelect').value}'`;
+ renderPhotos();$('stampLayer').innerHTML='';stamps.forEach(s=>{const el=document.createElement('span');el.className='stamp';el.textContent=s.emoji;el.style.left=s.left;el.style.top=s.top;makeDraggable(el);$('stampLayer').appendChild(el)});toast('Journal page opened ✿');
+}
+
+// Gentle, optional writing sounds using the browser's Web Audio API.
+let writingSoundOn = false;
+let soundContext = null;
+let lastTapAt = 0;
+$('soundToggle').addEventListener('click', () => {
+  writingSoundOn = !writingSoundOn;
+  $('soundToggle').textContent = writingSoundOn ? '♫ Sound on' : '♪ Sound off';
+  $('soundToggle').setAttribute('aria-pressed', String(writingSoundOn));
+  if (writingSoundOn) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx && !soundContext) soundContext = new AudioCtx();
+    if (soundContext && soundContext.state === 'suspended') soundContext.resume();
+    toast('Soft writing sounds on ♫');
+  } else {
+    toast('Writing sounds off');
+  }
+});
+$('entryBody').addEventListener('keydown', e => {
+  if (!writingSoundOn || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  const now = performance.now();
+  if (now - lastTapAt < 28) return;
+  lastTapAt = now;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!soundContext) soundContext = new AudioCtx();
+  if (soundContext.state === 'suspended') soundContext.resume();
+  const osc = soundContext.createOscillator();
+  const gain = soundContext.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = 520 + Math.random() * 150;
+  gain.gain.setValueAtTime(0.0001, soundContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.018, soundContext.currentTime + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.0001, soundContext.currentTime + 0.035);
+  osc.connect(gain); gain.connect(soundContext.destination);
+  osc.start(); osc.stop(soundContext.currentTime + 0.04);
+});
+
+// A local audio file appears in the journal's Now Playing card.
+let activeMusicUrl = null;
+$('musicFile').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (activeMusicUrl) URL.revokeObjectURL(activeMusicUrl);
+  activeMusicUrl = URL.createObjectURL(file);
+  $('musicTitle').textContent = file.name.replace(/\.[^.]+$/, '');
+  $('musicStatus').textContent = 'Selected for this journal session';
+  $('musicPlayer').src = activeMusicUrl;
+  $('musicPlayer').hidden = false;
+  toast('Your journal soundtrack is ready ♡');
+});
+$('musicPlayer').addEventListener('play', () => $('musicStatus').textContent = 'Now playing ♫');
+$('musicPlayer').addEventListener('pause', () => $('musicStatus').textContent = 'Paused');
+$('musicPlayer').addEventListener('ended', () => $('musicStatus').textContent = 'Finished playing');
+
+$('saveBtn').onclick=save;
+$('printBtn').onclick=()=>window.print();
+renderSaved();renderGallery();
+applyTheme(currentTheme);
+</script>
+</body>
+</html>
